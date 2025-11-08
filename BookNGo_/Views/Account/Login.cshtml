@@ -1,0 +1,25 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="~/Content/site.css" />
+
+<h2>Login</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div class="login-box">
+        <label>Email</label>
+        <input type="email" name="email" placeholder="Enter your email" required />
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter your password" required /><br/>
+
+        <button class="btn" type="submit">Login</button>
+
+        <!-- Validation summary shown inside box -->
+        <div class="validation-box">
+            @Html.ValidationSummary(true, "", new { @class = "error-text" })
+        </div>
+    </div>
+}

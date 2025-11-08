@@ -1,0 +1,103 @@
+﻿@model BookNGo_.Models.Booking
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="~/Content/site.css" />
+<link rel="stylesheet" href="~/Content/booking.css" />
+
+<h2>Payment</h2>
+
+<div class="payment-box">
+    <p style="text-align:center; font-weight:bold; color:#ffcc00;">Total Amount: ₹@Model.TotalAmount</p>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="validation-box">
+            <div class="error-text"><ul><li>@TempData["Error"]</li></ul></div>
+        </div>
+    }
+
+    @using (Html.BeginForm("ProcessPayment", "Booking", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.Hidden("bookingId", Model.BookingId)
+
+        <label>Select Payment Option:</label>
+        <select name="paymentMode" id="paymentMode">
+            <option value="">-- Select Payment Option --</option>
+            <option value="Debit Card">Debit Card</option>
+            <option value="Pay at Counter">Pay at Counter</option>
+        </select>
+
+        <div id="cardDetails" style="display:none; margin-top:12px;">
+            <h4 style="color:#ffcc00;">Enter Card Details</h4>
+
+            <label>Cardholder Name:</label>
+            <input type="text" id="cardName" name="cardName" placeholder="Name on card" />
+
+            <label>Card Number:</label>
+            <input type="text" id="cardNumber" name="cardNumber" maxlength="16" placeholder="XXXX XXXX XXXX XXXX" />
+
+            <label>Expiry Date:</label>
+            <input type="month" id="expiryDate" name="expiryDate" />
+
+            <label>CVV:</label>
+            <input type="password" id="cvv" name="cvv" maxlength="3" placeholder="123" />
+        </div>
+
+        <div style="text-align:center; margin-top:14px;">
+            <button class="btn" type="submit">Confirm Payment</button>
+        </div>
+
+        <div class="validation-box" style="margin-top:12px;">
+            @Html.ValidationSummary(true, "", new { @class = "error-text" })
+        </div>
+    }
+</div>
+
+<script>
+    (function () {
+        const paymentSelect = document.getElementById('paymentMode');
+        const cardSection = document.getElementById('cardDetails');
+
+        paymentSelect.addEventListener('change', () => {
+            if (paymentSelect.value === 'Debit Card') {
+                cardSection.style.display = 'block';
+            } else {
+                cardSection.style.display = 'none';
+            }
+        });
+
+        // Basic front-end validation before submit
+        document.querySelector('form').addEventListener('submit', function (e) {
+            if (paymentSelect.value === 'Debit Card') {
+                const cardNum = document.getElementById('cardNumber').value.trim();
+                const cvv = document.getElementById('cvv').value.trim();
+                const name = document.getElementById('cardName').value.trim();
+
+                if (cardNum.length !== 16 || isNaN(cardNum)) {
+                    alert("Please enter a valid 16-digit card number.");
+                    e.preventDefault();
+                    return;
+                }
+
+                if (cvv.length !== 3 || isNaN(cvv)) {
+                    alert("Invalid CVV. Must be 3 digits.");
+                    e.preventDefault();
+                    return;
+                }
+
+                if (name === "") {
+                    alert("Cardholder name is required.");
+                    e.preventDefault();
+                    return;
+                }
+            } else if (paymentSelect.value === 'Pay at Counter') {
+                // allow submission
+            } else {
+                alert("Please select a payment option.");
+                e.preventDefault();
+            }
+        });
+    })();
+</script>

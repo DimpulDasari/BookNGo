@@ -1,0 +1,45 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>BookNGo</title>
+    <link rel="stylesheet" href="~/Content/site.css" />
+    <link rel="icon" type="image/x-icon" href="~/Content/favicon.png" />
+</head>
+<body>
+    <header class="main-header">
+        <div class="container nav-container">
+            <h1 class="logo">
+                <a href="@Url.Action("Index", "Home")">Book<span>NGo</span></a>
+            </h1>
+
+            <nav class="nav-links">
+                <a href="@Url.Action("Index", "Home")">Home</a>
+                <a href="@Url.Action("Index", "Movie")">Movies</a>
+
+                @if (Session["UserId"] != null)
+                {
+                    <a href="@Url.Action("MyBookings", "Booking")">My Bookings</a>
+                    <a href="@Url.Action("Logout", "Account")">Logout (@Session["UserName"])</a>
+                    <a href="@Url.Action("DeleteAccount", "Account")">Delete Account</a>
+                }
+                else
+                {
+                    <a href="@Url.Action("Login", "Account")">Login</a>
+                    <a href="@Url.Action("Register", "Account")">Sign Up</a>
+                }
+
+                <a href="@Url.Action("FindUs", "Home")">Find Us</a>
+                <a href="@Url.Action("Contact", "Home")">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        @RenderBody()
+    </main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2>Delete Account</h2>
+
+<p style="color:red;">
+    Are you sure you want to delete your account?<br />
+    This will permanently remove your profile and cancel all bookings.
+</p>
+
+@using (Html.BeginForm("ConfirmDeleteAccount", "Account", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <button class="btn" type="submit">Yes, Delete My Account</button>
+    <a href="@Url.Action("Index", "Home")" class="btn">Cancel</a>
+}

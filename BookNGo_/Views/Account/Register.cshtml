@@ -1,0 +1,28 @@
+﻿@model BookNGo_.Models.User
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="~/Content/site.css" />
+
+<h2>Sign Up</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div class="register-box">
+        <label>Name</label>
+        @Html.TextBoxFor(m => m.Name, new { placeholder = "Your full name" })
+
+        <label>Email</label>
+        @Html.TextBoxFor(m => m.Email, new { placeholder = "Your email address", type = "email" })
+
+        <label>Password</label>
+        @Html.PasswordFor(m => m.Password, new { placeholder = "Create a password" }) <br />
+
+        <button class="btn" type="submit">Register</button>
+
+        <div class="validation-box">
+            @Html.ValidationSummary(true, "", new { @class = "error-text" })
+        </div>
+    </div>
+}

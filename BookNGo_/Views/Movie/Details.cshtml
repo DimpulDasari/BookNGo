@@ -1,0 +1,70 @@
+﻿@model BookNGo_.Models.Movie
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var showtimes = ViewBag.Showtimes as List<BookNGo_.Models.Showtime>;
+}
+<link rel="stylesheet" href="~/Content/booking.css" />
+
+<div class="movie-details">
+    <div class="movie-poster">
+        <img src="@Model.PosterUrl" alt="@Model.Title" />
+    </div>
+
+    <div class="movie-info">
+        <h2>@Model.Title</h2>
+        <p class="genre">@Model.Genre | @Model.Language</p>
+        <p class="price">Ticket Price: ₹@Model.Price</p>
+        <p class="desc">
+            @if (!string.IsNullOrEmpty(Model.Description))
+            {
+                @Model.Description
+            }
+            else
+            {
+                <text>No description available for this movie.</text>
+            }
+        </p>
+    </div>
+</div>
+
+<hr style="border-color:#333;margin:30px 0;">
+
+<h3>Available Showtimes</h3>
+
+@if (showtimes != null && showtimes.Any())
+{
+    <table class="showtime-table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Available Seats</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in showtimes)
+            {
+                <tr>
+                    <td>@s.ShowDate.ToString("dd MMM yyyy")</td>
+                    <td>@s.ShowTime</td>
+                    <td>@s.AvailableSeats</td>
+                    <td>
+                        @if (s.AvailableSeats > 0)
+                        {
+                            <a class="btn" href="@Url.Action("SelectSeats", "Booking", new { id = s.ShowtimeId })">Book</a>
+                        }
+                        else
+                        {
+                            <span class="full">Full</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No showtimes available for this movie.</p>
+}

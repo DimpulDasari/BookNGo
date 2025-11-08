@@ -1,0 +1,51 @@
+﻿@model IEnumerable<BookNGo_.Models.Booking>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="~/Content/booking.css" />
+
+<h2>My Bookings</h2>
+
+@if (!Model.Any())
+{
+    <p>No bookings yet.</p>
+}
+else
+{
+    <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse; width:100%; text-align:left;">
+        <tr style="background:#f2f2f2;">
+            <th>Movie</th>
+            <th>Date & Time</th>
+            <th>Seats</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Payment</th>
+        </tr>
+
+        @foreach (var b in Model)
+        {
+            var cardPayment = b.CardPayments?.FirstOrDefault();
+            <tr>
+                <td>@b.Showtime.Movie.Title</td>
+                <td>@b.Showtime.ShowDate.ToShortDateString() @b.Showtime.ShowTime</td>
+                <td>@b.SeatsBooked</td>
+                <td>₹@b.TotalAmount</td>
+                <td>@b.Status</td>
+                <td>
+                    @if (cardPayment != null)
+                    {
+                        <span>💳 Debit Card<br />@cardPayment.MaskedCardNumber</span>
+                    }
+                    else if (b.Status.Contains("Counter"))
+                    {
+                        <span>🏦 Pay at Counter</span>
+                    }
+                    else
+                    {
+                        <span>--</span>
+                    }
+                </td>
+            </tr>
+        }
+    </table>
+}

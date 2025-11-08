@@ -1,0 +1,89 @@
+﻿@model BookNGo_.Models.Showtime
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var movie = ViewBag.Movie as BookNGo_.Models.Movie;
+    var bookedSeatStrings = ViewBag.BookedSeats as List<string> ?? new List<string>();
+
+    // Flatten booked seats into a single list of integers
+    var bookedSeats = new List<int>();
+    foreach (var s in bookedSeatStrings)
+    {
+        if (!string.IsNullOrEmpty(s))
+        {
+            var parts = s.Split(',');
+            foreach (var p in parts)
+            {
+                int seatNum;
+                if (int.TryParse(p.Trim(), out seatNum))
+                {
+                    bookedSeats.Add(seatNum);
+                }
+            }
+        }
+    }
+
+    int totalSeats = Model.TotalSeats;
+}
+
+<link rel="stylesheet" href="~/Content/booking.css" />
+
+<h2>@movie.Title - @Model.ShowDate.ToShortDateString() @Model.ShowTime</h2>
+<p>Price per seat: ₹@movie.Price</p>
+
+@if (TempData["Error"] != null)
+{
+    <p style="color:red;">@TempData["Error"]</p>
+}
+
+<div class="screen">SCREEN</div>
+
+<div class="seat-container" id="seatContainer">
+    @for (int i = 1; i <= totalSeats; i++)
+    {
+        bool isBooked = bookedSeats.Contains(i);
+        <div class="@(isBooked ? "seat booked" : "seat")" data-seat="@i">@i</div>
+    }
+</div>
+
+<div style="text-align:center;">
+    <form id="bookingForm" method="post" action="@Url.Action("Book", "Booking")">
+        @Html.AntiForgeryToken()
+        @Html.Hidden("showtimeId", Model.ShowtimeId)
+        <input type="hidden" name="selectedSeats" id="selectedSeats" />
+        <p id="seatCount">0 seat(s) selected</p>
+        <button class="btn" type="submit">Book Selected Seats</button>
+    </form>
+</div>
+
+<div class="legend" style="text-align:center;">
+    <p>
+        <span class="available"></span> Available
+        <span class="selected"></span> Selected
+        <span class="booked"></span> Booked
+    </p>
+</div>
+
+<script>
+    (function () {
+        const seats = document.querySelectorAll('.seat:not(.booked)');
+        const selectedSeatsInput = document.getElementById('selectedSeats');
+        const seatCount = document.getElementById('seatCount');
+        const selected = [];
+
+        seats.forEach(seat => {
+            seat.addEventListener('click', () => {
+                const seatNum = seat.getAttribute('data-seat');
+                if (seat.classList.contains('selected')) {
+                    seat.classList.remove('selected');
+                    const index = selected.indexOf(seatNum);
+                    if (index !== -1) selected.splice(index, 1);
+                } else {
+                    seat.classList.add('selected');
+                    selected.push(seatNum);
+                }
+                selectedSeatsInput.value = selected.join(',');
+                seatCount.textContent = selected.length + " seat(s) selected";
+            });
+        });
+    })();
+</script>

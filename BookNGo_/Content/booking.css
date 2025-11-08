@@ -1,0 +1,262 @@
+﻿/* === Booking Pages Unified Styling === */
+body {
+    background-color: #0b0b0b;
+    color: #f5f5f5;
+    font-family: "Segoe UI", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+h2, h3, h4 {
+    color: #ffcc00;
+    text-align: center;
+}
+
+a, button {
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Buttons */
+.btn {
+    background: linear-gradient(90deg, #ffcc00, #ff9900);
+    color: #000;
+    padding: 8px 18px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 10px #ffcc00;
+        color: black
+    }
+
+/* Seat Grid */
+.screen {
+    background: #ffcc00;
+    color: #000;
+    font-weight: bold;
+    padding: 8px;
+    border-radius: 4px;
+    width: 70%;
+    margin: 20px auto;
+    text-align: center;
+    box-shadow: 0 0 8px #ffcc00;
+}
+
+.seat-container {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 8px;
+    justify-items: center;
+    width: 70%;
+    margin: 20px auto;
+}
+
+.seat {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: #444;
+    text-align: center;
+    line-height: 32px;
+    font-size: 12px;
+    color: #fff;
+    transition: 0.2s;
+}
+
+    .seat:hover {
+        background: #888;
+    }
+
+    .seat.selected {
+        background: #00c853;
+        box-shadow: 0 0 10px #00c853;
+    }
+
+    .seat.booked {
+        background: #b71c1c;
+        color: #ddd;
+        cursor: not-allowed;
+    }
+
+/* Legend */
+.legend {
+    margin-top: 20px;
+    text-align: center;
+}
+
+    .legend span {
+        display: inline-block;
+        width: 18px;
+        height: 18px;
+        margin-right: 5px;
+        border-radius: 3px;
+    }
+
+.available {
+    background: #444;
+}
+
+.selected {
+    background: #00c853;
+}
+
+.booked {
+    background: #b71c1c;
+}
+
+/* Payment Page */
+.payment-box {
+    background: #1a1a1a;
+    border-radius: 10px;
+    padding: 25px;
+    width: 400px;
+    margin: 0 auto;
+    box-shadow: 0 0 10px rgba(255, 204, 0, 0.3);
+}
+
+    .payment-box select,
+    .payment-box input[type="text"],
+    .payment-box input[type="password"],
+    .payment-box input[type="month"] {
+        width: 100%;
+        padding: 8px;
+        margin: 8px 0 15px;
+        border: 1px solid #555;
+        border-radius: 5px;
+        background: #111;
+        color: #fff;
+    }
+
+/* Confirmation */
+.confirm-box {
+    background: #1c1c1c;
+    border-left: 4px solid #00c853;
+    padding: 20px;
+    margin: 30px auto;
+    width: 60%;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 200, 83, 0.3);
+}
+
+/* MyBookings Table */
+table {
+    border-collapse: collapse;
+    width: 95%;
+    margin: 0 auto;
+    background: #1a1a1a;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+    table th {
+        background: #ffcc00;
+        color: #000;
+        padding: 10px;
+    }
+
+    table td {
+        border-top: 1px solid #333;
+        padding: 8px;
+        text-align: center;
+    }
+
+    table tr:hover {
+        background: #2a2a2a;
+    }
+
+/* Alerts & Messages */
+p[style*="color:red"] {
+    color: #ff5555 !important;
+}
+
+p[style*="color:green"] {
+    color: #00e676 !important;
+}
+/* === Movie Details Page Styling === */
+.movie-details {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px;
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(255, 204, 0, 0.1);
+    margin-bottom: 30px;
+}
+
+.movie-poster img {
+    border-radius: 10px;
+    width: 250px;
+    height: 350px;
+    object-fit: cover;
+    box-shadow: 0 0 15px rgba(255, 204, 0, 0.4);
+}
+
+.movie-info {
+    max-width: 600px;
+}
+
+    .movie-info h2 {
+        color: #ffcc00;
+        margin-top: 0;
+    }
+
+    .movie-info .genre {
+        color: #ccc;
+        font-size: 15px;
+    }
+
+    .movie-info .price {
+        color: #ffcc00;
+        font-weight: bold;
+        margin-top: 10px;
+    }
+
+    .movie-info .desc {
+        color: #ddd;
+        margin-top: 15px;
+        line-height: 1.6;
+        text-align: justify;
+    }
+
+/* === Showtime Table === */
+.showtime-table {
+    width: 80%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background: #1a1a1a;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(255, 204, 0, 0.1);
+}
+
+    .showtime-table th {
+        background: #ffcc00;
+        color: #000;
+        padding: 10px;
+        text-align: center;
+    }
+
+    .showtime-table td {
+        padding: 10px;
+        text-align: center;
+        border-top: 1px solid #333;
+        color: #eee;
+        transition: color 0.3s, background 0.3s;
+    }
+
+    .showtime-table tr:hover td {
+        color: #ffcc00;
+        background: #222;
+    }
+
+    .showtime-table .full {
+        color: #ff4444;
+        font-weight: bold;
+    }

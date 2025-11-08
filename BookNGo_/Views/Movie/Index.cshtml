@@ -1,0 +1,26 @@
+﻿@model IEnumerable<BookNGo_.Models.Movie>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="~/Content/movies.css" />
+
+<h2 class="page-title">All Movies</h2>
+
+<div class="movie-grid">
+    @foreach (var movie in Model)
+    {
+        <div class="movie-card">
+            <a href="@Url.Action("Details", "Movie", new { id = movie.MovieId })" class="poster-link">
+                <img src="@movie.PosterUrl" alt="@movie.Title poster" class="poster-img" />
+            </a>
+            <div class="movie-info">
+                <h3>@movie.Title</h3>
+                <p class="genre-lang">@movie.Genre (@movie.Language)</p>
+                <p class="price">₹@movie.Price</p>
+                <a class="btn showtime-btn" href="@Url.Action("Details", "Movie", new { id = movie.MovieId })">
+                    View Showtimes
+                </a>
+            </div>
+        </div>
+    }
+</div>

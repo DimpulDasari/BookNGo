@@ -1,0 +1,29 @@
+﻿@model BookNGo_.Models.Booking
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="~/Content/booking.css" />
+
+<h2>Booking Confirmed!</h2>
+<p>Booking ID: @Model.BookingId</p>
+<p>Seats: @Model.SeatsBooked</p>
+<p>Total Paid: ₹@Model.TotalAmount</p>
+<p>Status: @Model.Status</p>
+
+@if (TempData["Message"] != null)
+{
+    <p style="color:green;">@TempData["Message"]</p>
+}
+
+@{
+    var cardPayment = Model.CardPayments?.FirstOrDefault();
+    if (cardPayment != null)
+    {
+        <p>Payment Mode: Debit Card</p>
+        <p>Card Holder: @cardPayment.CardHolderName</p>
+        <p>Card Number: @cardPayment.MaskedCardNumber</p>
+        <p>Paid On: @cardPayment.PaymentDate</p>
+    }
+}
+
+<a class="btn" href="@Url.Action("MyBookings", "Booking")">View My Bookings</a>

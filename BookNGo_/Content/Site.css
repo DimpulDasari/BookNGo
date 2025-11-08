@@ -1,0 +1,233 @@
+﻿/* === Global Theme: BookNGo === */
+body {
+    background-color: #0b0b0b;
+    color: #f1f1f1;
+    font-family: "Segoe UI", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3 {
+    color: #ffcc00;
+    text-align: center;
+}
+
+a {
+    color: #ffcc00;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+    a:hover {
+        color: #ffaa00;
+        text-decoration: underline;
+    }
+
+/* === HEADER / NAVBAR === */
+.main-header {
+    background: linear-gradient(90deg, #111, #1b1b1b);
+    padding: 12px 30px;
+    border-bottom: 2px solid #ffcc00;
+    box-shadow: 0 0 8px rgba(255, 204, 0, 0.4);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo */
+.logo a {
+    text-decoration: none;
+    color: #ffcc00;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: color 0.2s ease;
+}
+
+    .logo a span {
+        color: #fff;
+    }
+
+    .logo a:hover {
+        color: #ffe76b;
+    }
+
+/* Nav Links */
+.nav-links a {
+    color: #ffcc00;
+    text-decoration: none;
+    margin: 0 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: color 0.3s ease;
+}
+
+    .nav-links a:hover {
+        color: #ffffff;
+    }
+
+/* Responsive Header */
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .nav-links {
+        margin-top: 10px;
+    }
+}
+
+/* === CONTAINER === */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 20px auto;
+}
+
+/* === BUTTONS === */
+.btn {
+    background: linear-gradient(90deg, #ffcc00, #ff9900);
+    color: #000;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 10px #ffcc00;
+        color: black;
+    }
+
+/* === MOVIE CARDS (List Style) === */
+.movie {
+    background: #1a1a1a;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    transition: 0.3s;
+    box-shadow: 0 0 10px rgba(255, 204, 0, 0.1);
+}
+
+    .movie:hover {
+        box-shadow: 0 0 15px rgba(255, 204, 0, 0.4);
+    }
+
+    .movie img {
+        border-radius: 6px;
+        width: 120px;
+        height: 160px;
+        object-fit: cover;
+        margin-right: 20px;
+    }
+
+    .movie h3 {
+        color: #ffcc00;
+        margin: 0;
+    }
+
+    .movie p {
+        color: #ccc;
+        margin: 3px 0;
+    }
+
+/* === ACCOUNT FORMS (Login / Register) === */
+.login-box, .register-box, .contact-box {
+    background: #1c1c1c;
+    border-radius: 10px;
+    padding: 25px;
+    width: 350px;
+    margin: 30px auto;
+    box-shadow: 0 0 10px rgba(255, 204, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+}
+
+    .login-box label,
+    .register-box label,
+    .contact-box label {
+        color: #ffcc00;
+        margin-top: 10px;
+        font-weight: 500;
+    }
+
+    .login-box input,
+    .register-box input,
+    .contact-box input,
+    .contact-box textarea {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        border-radius: 5px;
+        border: 1px solid #444;
+        background: #111;
+        color: #fff;
+        transition: 0.2s;
+        font-family: inherit;
+    }
+
+input:focus,
+textarea:focus {
+    border-color: #ffcc00;
+    outline: none;
+    box-shadow: 0 0 5px #ffcc00;
+}
+
+.contact-box textarea {
+    resize: none;
+}
+
+/* === VALIDATION / MESSAGES === */
+.validation-box {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.error-text ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.error-text li {
+    color: #ff4444;
+    font-weight: bold;
+    background: rgba(255, 68, 68, 0.1);
+    border: 1px solid #ff4444;
+    border-radius: 4px;
+    padding: 6px;
+    margin-top: 8px;
+}
+
+.success-msg {
+    background: rgba(0, 255, 100, 0.15);
+    border: 1px solid #00e676;
+    color: #00e676;
+    text-align: center;
+    padding: 8px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+/* === FOOTER === */
+footer {
+    text-align: center;
+    padding: 15px;
+    border-top: 1px solid #333;
+    color: #777;
+    font-size: 14px;
+    margin-top: 30px;
+}
