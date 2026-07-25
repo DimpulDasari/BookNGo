@@ -75,8 +75,6 @@ It allows users to browse movies, view showtimes, select seats, make payments, a
 
 ### 🖼️ **Screenshots**
 
-Add your screenshots here to showcase the UI. You can upload them to GitHub and use the image URLs directly.
-
 | Page               | Preview                                    |
 | ------------------ | ------------------------------------------ |
 | **Home Page**      | ![Home Page](assets/homepage.png)          |
