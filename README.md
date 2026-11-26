@@ -120,12 +120,3 @@ It allows users to browse movies, view showtimes, select seats, make payments, a
 This project is developed for educational purposes.
 You are free to use and modify it with proper credits.
 
----
-
-### 👨‍💻 **Author**
-
-**Devicharan Dasari**
-Project: *BookNGo – Online Movie Ticket Booking System*
-Framework: *ASP.NET MVC with SQL Server*
-
----
