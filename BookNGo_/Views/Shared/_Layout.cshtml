@@ -1,45 +1,150 @@
-﻿@{
+﻿
+@{
     Layout = null;
+
+    bool isLoggedIn = Session["UserId"] != null;
+
+    bool isAdmin = isLoggedIn &&
+                   Session["UserRole"] != null &&
+                   Session["UserRole"].ToString() == "Admin";
 }
+
 <!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8" />
     <title>BookNGo</title>
-    <link rel="stylesheet" href="~/Content/site.css" />
-    <link rel="icon" type="image/x-icon" href="~/Content/favicon.png" />
+
+    <link rel="stylesheet"
+          href="@Url.Content("~/Content/site.css")" />
+
+    <link rel="icon"
+          type="image/x-icon"
+          href="@Url.Content("~/Content/favicon.png")" />
 </head>
+
 <body>
+
     <header class="main-header">
+
         <div class="container nav-container">
+
+            <!-- LOGO -->
             <h1 class="logo">
-                <a href="@Url.Action("Index", "Home")">Book<span>NGo</span></a>
-            </h1>
 
-            <nav class="nav-links">
-                <a href="@Url.Action("Index", "Home")">Home</a>
-                <a href="@Url.Action("Index", "Movie")">Movies</a>
-
-                @if (Session["UserId"] != null)
+                @if (isAdmin)
                 {
-                    <a href="@Url.Action("MyBookings", "Booking")">My Bookings</a>
-                    <a href="@Url.Action("Logout", "Account")">Logout (@Session["UserName"])</a>
-                    <a href="@Url.Action("DeleteAccount", "Account")">Delete Account</a>
+                    <a href="@Url.Action("Index", "Admin")">
+                        Book<span>NGo</span>
+                    </a>
                 }
                 else
                 {
-                    <a href="@Url.Action("Login", "Account")">Login</a>
-                    <a href="@Url.Action("Register", "Account")">Sign Up</a>
+                    <a href="@Url.Action("Index", "Home")">
+                        Book<span>NGo</span>
+                    </a>
                 }
 
-                <a href="@Url.Action("FindUs", "Home")">Find Us</a>
-                <a href="@Url.Action("Contact", "Home")">Contact</a>
+            </h1>
+
+            <!-- NAVIGATION -->
+            <nav class="nav-links">
+
+                @if (isAdmin)
+                {
+                    <!-- ADMIN NAVIGATION -->
+
+                    <a href="@Url.Action("Index", "Admin")">
+                        Dashboard
+                    </a>
+
+                    <a href="@Url.Action("Movies", "Admin")">
+                        Manage Movies
+                    </a>
+
+                    <a href="@Url.Action("Showtimes", "Admin")">
+                        Manage Showtimes
+                    </a>
+
+                    <a href="@Url.Action("Index", "Booking")">
+                        View Bookings
+                    </a>
+
+                    <a href="@Url.Action("Logout", "Account")">
+                        Logout (@Session["UserName"])
+                    </a>
+                }
+                else if (isLoggedIn)
+                {
+                    <!-- CUSTOMER NAVIGATION -->
+
+                    <a href="@Url.Action("Index", "Home")">
+                        Home
+                    </a>
+
+                    <a href="@Url.Action("Index", "Movie")">
+                        Movies
+                    </a>
+
+                    <a href="@Url.Action("MyBookings", "Booking")">
+                        My Bookings
+                    </a>
+
+                    <a href="@Url.Action("FindUs", "Home")">
+                        Find Us
+                    </a>
+
+                    <a href="@Url.Action("Contact", "Home")">
+                        Contact
+                    </a>
+
+                    <a href="@Url.Action("Logout", "Account")">
+                        Logout (@Session["UserName"])
+                    </a>
+
+                    <a href="@Url.Action("DeleteAccount", "Account")">
+                        Delete Account
+                    </a>
+                }
+                else
+                {
+                    <!-- PUBLIC NAVIGATION -->
+
+                    <a href="@Url.Action("Index", "Home")">
+                        Home
+                    </a>
+
+                    <a href="@Url.Action("Index", "Movie")">
+                        Movies
+                    </a>
+
+                    <a href="@Url.Action("FindUs", "Home")">
+                        Find Us
+                    </a>
+
+                    <a href="@Url.Action("Contact", "Home")">
+                        Contact
+                    </a>
+
+                    <a href="@Url.Action("Login", "Account")">
+                        Login
+                    </a>
+
+                    <a href="@Url.Action("Register", "Account")">
+                        Sign Up
+                    </a>
+                }
+
             </nav>
+
         </div>
+
     </header>
 
+    <!-- PAGE CONTENT -->
     <main class="container main-content">
         @RenderBody()
     </main>
+
 </body>
 </html>

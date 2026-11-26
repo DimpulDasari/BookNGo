@@ -1,0 +1,151 @@
+﻿
+@{
+    ViewBag.Title = "Admin Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .admin-dashboard {
+        max-width: 1200px;
+        margin: 45px auto;
+        padding: 20px;
+        color: #fff;
+    }
+
+    .dashboard-heading {
+        margin-bottom: 8px;
+        color: #ffc107;
+        font-size: 30px;
+        font-weight: 700;
+    }
+
+    .dashboard-subtitle {
+        color: #aaa;
+        margin-bottom: 35px;
+        font-size: 15px;
+    }
+
+    .dashboard-cards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 22px;
+    }
+
+    .stat-card {
+        background: linear-gradient(145deg, #202020, #151515);
+        border: 1px solid #333;
+        border-radius: 14px;
+        padding: 28px 22px;
+        min-height: 155px;
+        box-shadow: 0 5px 18px rgba(0,0,0,.35);
+        transition: transform .25s ease, border-color .25s ease;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            border-color: #ffc107;
+        }
+
+    .stat-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 22px;
+    }
+
+    .stat-title {
+        color: #ccc;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .stat-icon {
+        width: 43px;
+        height: 43px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        background: rgba(255,193,7,.13);
+        color: #ffc107;
+        font-size: 22px;
+    }
+
+    .stat-number {
+        color: #ffc107;
+        font-size: 34px;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .dashboard-footer {
+        margin-top: 35px;
+        padding: 18px 22px;
+        background: #181818;
+        border-left: 4px solid #ffc107;
+        border-radius: 8px;
+        color: #bbb;
+        font-size: 14px;
+    }
+
+    @@media (max-width: 900px) {
+        .dashboard-cards {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @@media (max-width: 500px) {
+        .dashboard-cards {
+            grid-template-columns: 1fr;
+        }
+
+        .admin-dashboard {
+            margin: 20px auto;
+        }
+    }
+</style>
+
+<div class="admin-dashboard">
+
+    <h2 class="dashboard-heading">Admin Dashboard</h2>
+
+
+    <div class="dashboard-cards">
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-title">Total Movies</span>
+                <div class="stat-icon">🎬</div>
+            </div>
+            <h2 class="stat-number">@ViewBag.TotalMovies</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-title">Total Customers</span>
+                <div class="stat-icon">👥</div>
+            </div>
+            <h2 class="stat-number">@ViewBag.TotalUsers</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-title">Total Bookings</span>
+                <div class="stat-icon">🎟️</div>
+            </div>
+            <h2 class="stat-number">@ViewBag.TotalBookings</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-title">Total Showtimes</span>
+                <div class="stat-icon">🕒</div>
+            </div>
+            <h2 class="stat-number">@ViewBag.TotalShowtimes</h2>
+        </div>
+
+    </div>
+
+   
+
+</div>

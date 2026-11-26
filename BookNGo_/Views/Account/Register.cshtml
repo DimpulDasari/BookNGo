@@ -1,28 +1,197 @@
-﻿@model BookNGo_.Models.User
+﻿
+@model BookNGo_.Models.User
+
 @{
+    ViewBag.Title = "Sign Up";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
-<link rel="stylesheet" href="~/Content/site.css" />
 
-<h2>Sign Up</h2>
+<style>
+    .register-wrapper {
+        max-width: 470px;
+        width: 90%;
+        margin: 45px auto;
+        padding: 35px;
+        background: #1c1c1c;
+        color: white;
+        border-radius: 12px;
+        box-shadow: 0 0 18px rgba(255,204,0,.2);
+        box-sizing: border-box;
+    }
 
-@using (Html.BeginForm())
-{
-    @Html.AntiForgeryToken()
-    <div class="register-box">
-        <label>Name</label>
-        @Html.TextBoxFor(m => m.Name, new { placeholder = "Your full name" })
+        .register-wrapper h2 {
+            color: #ffcc00;
+            text-align: center;
+            margin-bottom: 28px;
+        }
 
-        <label>Email</label>
-        @Html.TextBoxFor(m => m.Email, new { placeholder = "Your email address", type = "email" })
+    .register-group {
+        margin-bottom: 20px;
+    }
 
-        <label>Password</label>
-        @Html.PasswordFor(m => m.Password, new { placeholder = "Create a password" }) <br />
+        .register-group label {
+            display: block;
+            color: #ffcc00;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
 
-        <button class="btn" type="submit">Register</button>
+        .register-group input {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: #111;
+            color: white;
+            border: 1px solid #555;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
 
-        <div class="validation-box">
-            @Html.ValidationSummary(true, "", new { @class = "error-text" })
+            .register-group input:focus {
+                outline: none;
+                border-color: #ffcc00;
+                box-shadow: 0 0 5px rgba(255,204,0,.4);
+            }
+
+    .register-btn {
+        display: block;
+        width: 100%;
+        padding: 13px;
+        margin-top: 12px;
+        background: linear-gradient(90deg,#ffcc00,#ff9900);
+        color: black;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+        .register-btn:hover {
+            box-shadow: 0 0 12px rgba(255,204,0,.5);
+            transform: translateY(-1px);
+        }
+
+    .register-error {
+        display: block;
+        color: #ff6666;
+        margin-top: 6px;
+        font-size: 13px;
+    }
+
+    .register-validation {
+        color: #ff6666;
+        margin-bottom: 15px;
+    }
+
+        .register-validation ul {
+            padding-left: 20px;
+        }
+
+    .register-link {
+        text-align: center;
+        margin-top: 22px;
+        color: #ccc;
+    }
+
+        .register-link a {
+            color: #ffcc00;
+            font-weight: bold;
+        }
+</style>
+
+<div class="register-wrapper">
+
+    <h2>Create Your Account</h2>
+
+    @using (Html.BeginForm(
+        "Register",
+        "Account",
+        FormMethod.Post,
+        new { autocomplete = "on" }))
+    {
+        @Html.AntiForgeryToken()
+
+        @Html.ValidationSummary(
+                 true,
+                 "",
+                 new { @class = "register-validation" })
+
+        <div class="register-group">
+
+            @Html.LabelFor(m => m.Name, "Full Name")
+
+            @Html.TextBoxFor(
+                     m => m.Name,
+                     new
+                     {
+                         placeholder = "Enter your full name",
+                         required = "required",
+                         maxlength = "100",
+                         autocomplete = "name"
+                     })
+
+            @Html.ValidationMessageFor(
+                     m => m.Name,
+                     "",
+                     new { @class = "register-error" })
+
         </div>
+
+        <div class="register-group">
+
+            @Html.LabelFor(m => m.Email, "Email Address")
+
+            @Html.TextBoxFor(
+                     m => m.Email,
+                     new
+                     {
+                         type = "email",
+                         placeholder = "Enter your email address",
+                         required = "required",
+                         maxlength = "100",
+                         autocomplete = "email"
+                     })
+
+            @Html.ValidationMessageFor(
+                     m => m.Email,
+                     "",
+                     new { @class = "register-error" })
+
+        </div>
+
+        <div class="register-group">
+
+            @Html.LabelFor(m => m.Password, "Password")
+
+            @Html.PasswordFor(
+                     m => m.Password,
+                     new
+                     {
+                         placeholder = "Create your password",
+                         required = "required",
+                         maxlength = "100",
+                         autocomplete = "new-password"
+                     })
+
+            @Html.ValidationMessageFor(
+                     m => m.Password,
+                     "",
+                     new { @class = "register-error" })
+
+        </div>
+
+        <button type="submit" class="register-btn">
+            Create Account
+        </button>
+    }
+
+    <div class="register-link">
+        Already have an account?
+        <a href="@Url.Action("Login", "Account")">
+            Login here
+        </a>
     </div>
-}
+
+</div>

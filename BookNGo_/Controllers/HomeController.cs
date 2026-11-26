@@ -1,8 +1,7 @@
-﻿using BookNGo_.Models;
+﻿
+using BookNGo_.Models;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 
 namespace BookNGo_.Controllers
@@ -14,40 +13,53 @@ namespace BookNGo_.Controllers
         // GET: /
         public ActionResult Index()
         {
-            // Fetch 4 random movies each time the home page loads
-            var movies = db.Movies
-                           .OrderBy(m => Guid.NewGuid()) // randomize order
-                           .Take(4)                      // take 4 movies
-                           .ToList();
+            // Fetch movies from database without tracking
+            var allMovies = db.Movies
+                              .AsNoTracking()
+                              .ToList();
 
-            return View(movies); // View expects IEnumerable<Movie>
+            // Select 4 random movies
+            var movies = allMovies
+                         .OrderBy(m => Guid.NewGuid())
+                         .Take(4)
+                         .ToList();
+
+            return View(movies);
         }
 
+        // Find Us page
         public ActionResult FindUs()
         {
-            return View(); // static view
+            return View();
         }
 
+        // GET: Contact
         [HttpGet]
         public ActionResult Contact()
         {
             return View();
         }
 
+        // POST: Contact
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Contact(ContactUs model)
         {
-            if (!ModelState.IsValid) return View(model);
+            if (!ModelState.IsValid)
+                return View(model);
 
             model.SentDate = DateTime.Now;
+
             db.ContactUs.Add(model);
             db.SaveChanges();
 
-            ViewBag.Message = "Thank you — we received your message.";
+            ViewBag.Message =
+                "Thank you — we received your message.";
+
             return View();
         }
 
+        // Dispose database connection
         protected override void Dispose(bool disposing)
         {
             if (disposing)

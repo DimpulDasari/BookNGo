@@ -1,0 +1,148 @@
+﻿
+@model BookNGo_.Models.Showtime
+
+@{
+    ViewBag.Title = "Delete Showtime";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .delete-container {
+        max-width: 700px;
+        margin: 40px auto;
+        padding: 30px;
+        background: #181818;
+        color: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,.4);
+        text-align: center;
+    }
+
+        .delete-container h2 {
+            color: #ffc107;
+            margin-bottom: 15px;
+        }
+
+    .warning {
+        color: #ff7777;
+        margin-bottom: 25px;
+    }
+
+    .showtime-details {
+        background: #292929;
+        padding: 20px;
+        border-radius: 8px;
+        margin: 25px 0;
+        text-align: left;
+    }
+
+        .showtime-details p {
+            margin: 12px 0;
+        }
+
+    .delete-actions {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 25px;
+    }
+
+    .delete-btn {
+        padding: 11px 22px;
+        border: none;
+        border-radius: 6px;
+        font-weight: bold;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .btn-danger {
+        background: #dc3545;
+        color: white;
+    }
+
+    .btn-secondary {
+        background: #555;
+        color: white;
+    }
+
+    .delete-btn:hover {
+        opacity: 0.85;
+    }
+</style>
+
+<div class="delete-container">
+
+    <h2>Delete Showtime</h2>
+
+    <p class="warning">
+        Are you sure you want to delete this showtime?
+    </p>
+
+    <h3>
+        @(Model.Movie != null ? Model.Movie.Title : "Unknown Movie")
+    </h3>
+
+    <div class="showtime-details">
+
+        <p>
+            <strong>Showtime ID:</strong>
+            @Model.ShowtimeId
+        </p>
+
+        <p>
+            <strong>Show Date:</strong>
+            @Model.ShowDate.ToString("dd-MM-yyyy")
+        </p>
+
+        <p>
+            <strong>Show Time:</strong>
+            @Model.ShowTime.ToString(@"hh\:mm")
+        </p>
+
+        <p>
+            <strong>Total Seats:</strong>
+            @Model.TotalSeats
+        </p>
+
+        <p>
+            <strong>Available Seats:</strong>
+            @Model.AvailableSeats
+        </p>
+
+    </div>
+
+    <p class="warning">
+        Note: Showtimes with existing bookings cannot be deleted.
+    </p>
+
+    @using (Html.BeginForm(
+        "ConfirmDeleteShowtime",
+        "Admin",
+        new { id = Model.ShowtimeId },
+        FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="delete-actions">
+
+            <button type="submit"
+                    class="delete-btn btn-danger">
+                Yes, Delete Showtime
+            </button>
+
+            <a href="@Url.Action("Showtimes", "Admin")"
+               class="delete-btn btn-secondary">
+                Cancel
+            </a>
+
+            <a href="@Url.Action("Index", "Admin")"
+               class="delete-btn btn-secondary">
+                Dashboard
+            </a>
+
+        </div>
+    }
+
+</div>

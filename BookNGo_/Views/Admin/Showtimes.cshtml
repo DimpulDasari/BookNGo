@@ -1,0 +1,168 @@
+﻿
+@model IEnumerable<BookNGo_.Models.Showtime>
+
+@{
+    ViewBag.Title = "Manage Showtimes";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .admin-page {
+        max-width: 1200px;
+        margin: 35px auto;
+        color: white;
+    }
+
+        .admin-page h2 {
+            color: #ffc107;
+            font-weight: bold;
+        }
+
+    .admin-card {
+        background: #181818;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 4px 15px rgba(0,0,0,.3);
+    }
+
+    .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+        color: white;
+    }
+
+        .admin-table th {
+            background: #ffc107;
+            color: black;
+            padding: 13px;
+            text-align: left;
+        }
+
+        .admin-table td {
+            padding: 13px;
+            border-bottom: 1px solid #444;
+        }
+
+        .admin-table tr:hover {
+            background: #292929;
+        }
+
+    .admin-btn {
+        display: inline-block;
+        padding: 9px 15px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+        border: none;
+        cursor: pointer;
+        margin: 3px;
+    }
+
+    .btn-add {
+        background: #ffc107;
+        color: black;
+    }
+
+    .btn-edit {
+        background: #0d6efd;
+        color: white;
+    }
+
+    .btn-delete {
+        background: #dc3545;
+        color: white;
+    }
+
+    .btn-back {
+        background: #555;
+        color: white;
+    }
+</style>
+
+<div class="admin-page">
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:25px; flex-wrap:wrap; gap:15px;">
+
+        <div>
+            <h2>Manage Showtimes</h2>
+            <p>Manage movie schedules and seat availability.</p>
+        </div>
+
+        <a href="@Url.Action("CreateShowtime", "Admin")"
+           class="admin-btn btn-add">
+            + Add Showtime
+        </a>
+
+    </div>
+
+    @if (TempData["Message"] != null)
+    {
+        <div style="background:#d1e7dd;color:#0f5132;padding:12px;border-radius:6px;margin-bottom:20px;">
+            @TempData["Message"]
+        </div>
+    }
+
+    <div class="admin-card">
+
+        @if (Model != null && Model.Any())
+        {
+            <div style="overflow-x:auto;">
+                <table class="admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Movie</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Total Seats</th>
+                            <th>Available Seats</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.ShowtimeId</td>
+                                <td>
+                                    @(item.Movie != null ? item.Movie.Title : "Unknown")
+                                </td>
+                                <td>@item.ShowDate.ToString("dd-MM-yyyy")</td>
+                                <td>@item.ShowTime.ToString(@"hh\:mm")</td>
+                                <td>@item.TotalSeats</td>
+                                <td>@item.AvailableSeats</td>
+                                <td>
+                                    <a href="@Url.Action("EditShowtime", "Admin", new { id = item.ShowtimeId })"
+                                       class="admin-btn btn-edit">
+                                        Edit
+                                    </a>
+
+                                    <a href="@Url.Action("DeleteShowtime", "Admin", new { id = item.ShowtimeId })"
+                                       class="admin-btn btn-delete">
+                                        Delete
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+        }
+        else
+        {
+            <p>No showtimes available.</p>
+        }
+
+    </div>
+
+    <div style="margin-top:25px;">
+        <a href="@Url.Action("Index", "Admin")"
+           class="admin-btn btn-back">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+</div>

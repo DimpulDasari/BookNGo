@@ -1,15 +1,21 @@
-﻿using System.Data.Entity;
-using System.Data.Entity.ModelConfiguration.Conventions;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿
+using System.Data.Entity;
 
 namespace BookNGo_.Models
 {
     public class BookNGoContext : DbContext
     {
-        public BookNGoContext() : base("name=BookNGoDBConnection") { }
+        static BookNGoContext()
+        {
+            // Prevent EF from trying to recreate or
+            // validate the existing database model.
+            Database.SetInitializer<BookNGoContext>(null);
+        }
+
+        public BookNGoContext()
+            : base("name=BookNGoDBConnection")
+        {
+        }
 
         public DbSet<User> Users { get; set; }
         public DbSet<Movie> Movies { get; set; }
@@ -18,6 +24,5 @@ namespace BookNGo_.Models
         public DbSet<Payment> Payments { get; set; }
         public DbSet<ContactUs> ContactUs { get; set; }
         public DbSet<CardPayment> CardPayments { get; set; }
-
     }
 }

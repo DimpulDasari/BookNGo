@@ -1,0 +1,160 @@
+﻿
+@model IEnumerable<BookNGo_.Models.Booking>
+
+@{
+    ViewBag.Title = "All Bookings";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .admin-bookings {
+        margin: 35px auto;
+        color: white;
+    }
+
+        .admin-bookings h2 {
+            color: #ffc107;
+            margin-bottom: 10px;
+        }
+
+    .booking-card {
+        background: #181818;
+        padding: 20px;
+        border-radius: 12px;
+        overflow-x: auto;
+        margin-top: 25px;
+    }
+
+    .booking-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 900px;
+    }
+
+        .booking-table th {
+            background: #ffc107;
+            color: black;
+            padding: 14px;
+            text-align: left;
+        }
+
+        .booking-table td {
+            padding: 15px;
+            border-bottom: 1px solid #444;
+        }
+
+        .booking-table tr:hover {
+            background: #292929;
+        }
+
+    .booking-status {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 5px;
+        background: #333;
+        color: #ffc107;
+        font-weight: bold;
+    }
+
+    .back-btn {
+        display: inline-block;
+        background: #ffc107;
+        color: black;
+        padding: 11px 20px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+        margin-top: 20px;
+    }
+
+    .empty-message {
+        padding: 25px;
+        text-align: center;
+        color: #ccc;
+    }
+</style>
+
+<div class="admin-bookings">
+
+    <h2>All Customer Bookings</h2>
+
+    <p>View all movie ticket bookings and payment details.</p>
+
+    <div class="booking-card">
+
+        @if (Model != null && Model.Any())
+        {
+            <table class="booking-table">
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Customer</th>
+                        <th>Movie</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Seats</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var booking in Model)
+                    {
+                        <tr>
+                            <td>@booking.BookingId</td>
+
+                            <td>
+                                @(booking.User != null
+                                    ? booking.User.Name
+                                    : "Unknown")
+                            </td>
+
+                            <td>
+                                @(booking.Showtime != null &&
+                                  booking.Showtime.Movie != null
+                                    ? booking.Showtime.Movie.Title
+                                    : "Unknown")
+                            </td>
+
+                            <td>
+                                @(booking.Showtime != null
+                                    ? booking.Showtime.ShowDate.ToString("dd-MM-yyyy")
+                                    : "-")
+                            </td>
+
+                            <td>
+                                @(booking.Showtime != null
+                                    ? booking.Showtime.ShowTime.ToString(@"hh\:mm")
+                                    : "-")
+                            </td>
+
+                            <td>@booking.SeatsBooked</td>
+
+                            <td>₹@booking.TotalAmount</td>
+
+                            <td>
+                                <span class="booking-status">
+                                    @booking.Status
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <div class="empty-message">
+                No bookings found.
+            </div>
+        }
+
+    </div>
+
+    <a href="@Url.Action("Index", "Admin")"
+       class="back-btn">
+        Back to Dashboard
+    </a>
+
+</div>

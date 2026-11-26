@@ -1,8 +1,6 @@
-﻿using System;
+﻿
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
 
 namespace BookNGo_.Models
 {
@@ -21,7 +19,11 @@ namespace BookNGo_.Models
         [Required, StringLength(100)]
         public string Password { get; set; }
 
-        // Navigation
+        // User Role: Admin or Customer
+        [Required, StringLength(20)]
+        public string Role { get; set; }
+
+        // Navigation Property
         public virtual ICollection<Booking> Bookings { get; set; }
     }
 }

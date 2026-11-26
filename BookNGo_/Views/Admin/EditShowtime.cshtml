@@ -1,0 +1,165 @@
+﻿
+@model BookNGo_.Models.Showtime
+
+@{
+    ViewBag.Title = "Edit Showtime";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .showtime-form {
+        max-width: 750px;
+        margin: 35px auto;
+        padding: 30px;
+        background: #181818;
+        color: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,.4);
+    }
+
+        .showtime-form h2 {
+            color: #ffc107;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 11px;
+            box-sizing: border-box;
+            border: 1px solid #555;
+            border-radius: 6px;
+            background: #292929;
+            color: white;
+        }
+
+            .form-group input:focus,
+            .form-group select:focus {
+                outline: none;
+                border-color: #ffc107;
+            }
+
+    .form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 25px;
+    }
+
+    .showtime-btn {
+        padding: 11px 22px;
+        border: none;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .btn-save {
+        background: #ffc107;
+        color: black;
+    }
+
+    .btn-cancel {
+        background: #555;
+        color: white;
+    }
+
+    .field-error {
+        color: #ff7777;
+        display: block;
+        margin-top: 5px;
+    }
+</style>
+
+<div class="showtime-form">
+    <h2>Edit Showtime</h2>
+
+    @using (Html.BeginForm("EditShowtime", "Admin", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        @Html.HiddenFor(m => m.ShowtimeId)
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.MovieId, "Select Movie")
+            @Html.DropDownListFor(
+                     m => m.MovieId,
+                     (SelectList)ViewBag.MovieId,
+                     "-- Select Movie --",
+                     new { required = "required" })
+            @Html.ValidationMessageFor(
+                     m => m.MovieId, "",
+                     new { @class = "field-error" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.ShowDate, "Show Date")
+            @Html.TextBoxFor(
+                     m => m.ShowDate,
+                     "{0:yyyy-MM-dd}",
+                     new { type = "date", required = "required" })
+            @Html.ValidationMessageFor(
+                     m => m.ShowDate, "",
+                     new { @class = "field-error" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.ShowTime, "Show Time")
+            @Html.TextBox(
+                     "ShowTime",
+                     Model.ShowTime.ToString(@"hh\:mm"),
+                     new
+                     {
+                         type = "time",
+                         required = "required",
+                         step = "60"
+                     })
+            @Html.ValidationMessageFor(
+                     m => m.ShowTime, "",
+                     new { @class = "field-error" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.TotalSeats, "Total Seats")
+            @Html.TextBoxFor(
+                     m => m.TotalSeats,
+                     new
+                     {
+                         type = "number",
+                         min = "1",
+                         required = "required"
+                     })
+            @Html.ValidationMessageFor(
+                     m => m.TotalSeats, "",
+                     new { @class = "field-error" })
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="showtime-btn btn-save">
+                Save Changes
+            </button>
+
+            <a href="@Url.Action("Showtimes", "Admin")"
+               class="showtime-btn btn-cancel">
+                Cancel
+            </a>
+
+            <a href="@Url.Action("Index", "Admin")"
+               class="showtime-btn btn-cancel">
+                Dashboard
+            </a>
+        </div>
+    }
+</div>

@@ -163,6 +163,7 @@
     <Compile Include="Areas\HelpPage\SampleGeneration\TextSample.cs" />
     <Compile Include="Areas\HelpPage\XmlDocumentationProvider.cs" />
     <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\AdminController.cs" />
     <Compile Include="Controllers\BookingController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\MovieController.cs" />
@@ -288,6 +289,16 @@
     <Content Include="Views\Booking\Confirmation.cshtml" />
     <Content Include="Views\Booking\MyBookings.cshtml" />
     <Content Include="Views\Account\DeleteAccount.cshtml" />
+    <Content Include="Views\Admin\Index.cshtml" />
+    <Content Include="Views\Admin\Movies.cshtml" />
+    <Content Include="Views\Admin\CreateMovie.cshtml" />
+    <Content Include="Views\Admin\EditMovie.cshtml" />
+    <Content Include="Views\Admin\DeleteMovie.cshtml" />
+    <Content Include="Views\Admin\Showtimes.cshtml" />
+    <Content Include="Views\Admin\CreateShowtime.cshtml" />
+    <Content Include="Views\Admin\EditShowtime.cshtml" />
+    <Content Include="Views\Admin\DeleteShowtime.cshtml" />
+    <Content Include="Views\Booking\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
